@@ -1,0 +1,484 @@
+/* =========================================================
+   extras.css
+   Boton volver arriba, aparicion al hacer scroll y modo oscuro.
+   Se carga en todas las paginas, DESPUES del css propio de cada una.
+   ========================================================= */
+
+/* ---------- Scroll suave ---------- */
+html{
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- Foco visible para teclado ---------- */
+.theme-toggle:focus-visible,
+.back-to-top:focus-visible{
+    outline: 3px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+/* ---------- Boton de modo oscuro (en el menu) ---------- */
+.theme-toggle-item{
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+.theme-toggle{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-left: 1.5rem;
+    padding: 0;
+    color: #4f46e5;
+    background: transparent;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover{
+    background: #e0e7ff;
+    border-color: #4f46e5;
+}
+
+.theme-toggle svg{
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .tt-sun{
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .tt-moon{
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .tt-sun{
+    display: block;
+}
+
+/* ---------- Boton volver arriba ---------- */
+.back-to-top{
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    color: #fff;
+    background: #4f46e5;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s;
+}
+
+.back-to-top.show{
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.back-to-top:hover{
+    background: #4338ca;
+}
+
+.back-to-top svg{
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Aparicion al hacer scroll ----------
+   La clase .reveal la agrega el JavaScript, asi que si el JS
+   no carga, el contenido se ve normal. */
+.reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible{
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Modo oscuro ---------- */
+html[data-theme="dark"]{
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body{
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] footer{
+    background: #111827;
+    border-color: #1f2937;
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .logo{
+    color: #818cf8;
+}
+
+html[data-theme="dark"] nav a{
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] nav a:hover{
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .theme-toggle{
+    color: #fbbf24;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .theme-toggle:hover{
+    background: #1e293b;
+    border-color: #fbbf24;
+}
+
+html[data-theme="dark"] .back-to-top{
+    background: #6366f1;
+}
+
+html[data-theme="dark"] .back-to-top:hover{
+    background: #818cf8;
+}
+
+/* Titulos y textos */
+html[data-theme="dark"] main h2,
+html[data-theme="dark"] main h3{
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .page-title h1{
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] main p{
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .cta p{
+    color: #e0e7ff;
+}
+
+html[data-theme="dark"] .section-intro,
+html[data-theme="dark"] .page-title p,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .card ul,
+html[data-theme="dark"] .faq details p,
+html[data-theme="dark"] .testimonial figcaption span{
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .contact-card p{
+    color: #cbd5e1;
+}
+
+/* Enlaces */
+html[data-theme="dark"] .contact-card a,
+html[data-theme="dark"] .faq details a,
+html[data-theme="dark"] .hours a,
+html[data-theme="dark"] .section-intro a{
+    color: #a5b4fc;
+}
+
+/* Tarjetas y cajas */
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .contact-card,
+html[data-theme="dark"] .testimonial,
+html[data-theme="dark"] .faq details,
+html[data-theme="dark"] .table-wrap{
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .card{
+    border-top-color: #6366f1;
+}
+
+html[data-theme="dark"] .card:hover{
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+html[data-theme="dark"] .stat-number{
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .icon{
+    color: #c7d2fe;
+    background: #312e81;
+}
+
+/* Testimonios */
+html[data-theme="dark"] .testimonial blockquote{
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .testimonial figcaption strong{
+    color: #a5b4fc;
+}
+
+/* Preguntas frecuentes */
+html[data-theme="dark"] .faq summary{
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .faq details[open]{
+    border-color: #6366f1;
+}
+
+html[data-theme="dark"] .faq details[open] summary{
+    color: #a5b4fc;
+}
+
+/* Horarios */
+html[data-theme="dark"] .hours th{
+    color: #c7d2fe;
+    background: #312e81;
+}
+
+html[data-theme="dark"] .hours td{
+    color: #cbd5e1;
+    border-top-color: #334155;
+}
+
+/* Redes sociales */
+html[data-theme="dark"] .social-links a{
+    color: #a5b4fc;
+    background: #1e293b;
+    border-color: #6366f1;
+}
+
+html[data-theme="dark"] .social-links a:hover{
+    color: #fff;
+    background: #4f46e5;
+}
+
+/* Lineas separadoras */
+html[data-theme="dark"] .stats + section,
+html[data-theme="dark"] .products,
+html[data-theme="dark"] .testimonials,
+html[data-theme="dark"] .hours,
+html[data-theme="dark"] .faq{
+    border-top-color: #334155;
+}
+
+/* =========================================================
+   Registro: boton del menu y pagina del formulario
+   ========================================================= */
+nav a.register-btn{
+    padding: 0.5rem 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    background: #4f46e5;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+nav a.register-btn:hover{
+    color: #fff;
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+nav a.register-btn:focus-visible,
+.register-submit:focus-visible{
+    outline: 3px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+.register-card{
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.reg-field{
+    margin-bottom: 1rem;
+}
+
+.reg-field label{
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #1f2937;
+}
+
+.reg-field input{
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    color: #1f2937;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.reg-field input:focus{
+    outline: 3px solid #c7d2fe;
+    border-color: #4f46e5;
+}
+
+.reg-hint{
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.register-error{
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+.register-submit{
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: #4f46e5;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.register-submit:hover{
+    background: #4338ca;
+}
+
+.register-submit:disabled{
+    background: #a5b4fc;
+    cursor: not-allowed;
+}
+
+.register-success{
+    text-align: center;
+}
+
+.register-success h2{
+    margin: 0 0 0.5rem;
+    color: #4f46e5;
+}
+
+.register-success p{
+    margin: 0 0 1.25rem;
+    color: #6b7280;
+}
+
+.register-check{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    color: #fff;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+.register-login{
+    margin: 1rem 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #6b7280;
+}
+
+/* Modo oscuro */
+html[data-theme="dark"] .register-card{
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .reg-field label{
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .reg-field input{
+    color: #f1f5f9;
+    background: #0f172a;
+    border-color: #475569;
+}
+
+html[data-theme="dark"] .reg-hint,
+html[data-theme="dark"] .register-success p,
+html[data-theme="dark"] .register-login{
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .register-success h2{
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .register-error{
+    color: #fecaca;
+    background: #450a0a;
+    border-color: #7f1d1d;
+}
+
+html[data-theme="dark"] nav a.register-btn,
+html[data-theme="dark"] .register-submit{
+    background: #6366f1;
+}
+
+html[data-theme="dark"] nav a.register-btn:hover,
+html[data-theme="dark"] .register-submit:hover{
+    background: #818cf8;
+}
+
+html[data-theme="dark"] .register-submit:disabled{
+    background: #475569;
+}

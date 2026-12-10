@@ -1,0 +1,496 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Segoe UI, sans-serif;
+    background-color:#f9fafb;
+    line-height: 1.6;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background:#fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo{
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+nav ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+nav a{
+    margin-left: 1.5rem;
+    color: #1f2937;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #4f46e5;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    /* Degradado de respaldo. Para usar una foto, reemplaza por:
+       background: linear-gradient(rgba(49, 46, 129, 0.75), rgba(49, 46, 129, 0.75)),
+                   url("img/hero.jpg") center / cover no-repeat; */
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+}
+
+.hero-content{
+    max-width: 700px;
+}
+
+.hero h1{
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+}
+
+.hero p{
+    margin: 0 0 2rem;
+    font-size: 1.2rem;
+    color: #e0e7ff;
+}
+
+.btn{
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: #fff;
+    color: #4f46e5;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover{
+    background: #e0e7ff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Contenido ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* El hero ocupa todo el ancho, fuera del límite de 900px */
+main > .hero{
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+}
+
+main > section:not(.hero){
+    padding: 2.5rem 0;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+}
+
+/* ---------- Estadisticas ---------- */
+.stats{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+}
+
+.stat{
+    padding: 1.5rem 1rem;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.stat-number{
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #4f46e5;
+}
+
+.stat-label{
+    color: #6b7280;
+}
+
+/* Separador entre las estadisticas y el contenido */
+.stats + section{
+    border-top: 2px solid #e0e7ff;
+    margin-top: 1rem;
+}
+
+/* ---------- Bloques con imagen ---------- */
+.feature{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.feature img{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;      /* todas las imagenes con la misma proporcion */
+    object-fit: cover;        /* recorta en vez de deformar */
+    object-position: center;  /* parte de la foto que se mantiene visible */
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Alterna la imagen a la derecha */
+.feature.reverse img{
+    order: 2;
+}
+
+.feature-text h2{
+    margin-top: 0;
+}
+
+/* ---------- Pagina de contacto ---------- */
+.page-title{
+    text-align: center;
+}
+
+.page-title h1{
+    margin: 0 0 0.5rem;
+    color: #4f46e5;
+}
+
+.page-title p{
+    margin: 0;
+    color: #6b7280;
+}
+
+.contact-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.contact-card{
+    padding: 1.5rem;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.contact-card h2{
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.contact-card p{
+    margin: 0;
+    color: #1f2937;
+}
+
+.contact-card a{
+    color: #4f46e5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contact-card a:hover{
+    text-decoration: underline;
+}
+
+.social{
+    text-align: center;
+}
+
+.social-links{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social-links a{
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    color: #4f46e5;
+    font-weight: bold;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #4f46e5;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.social-links a:hover{
+    background: #4f46e5;
+    color: #fff;
+}
+
+/* ---------- Servicios y productos ---------- */
+.section-intro{
+    margin: 0 0 1.5rem;
+    color: #6b7280;
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.card{
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-top: 4px solid #4f46e5;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+}
+
+.card h3{
+    margin: 0 0 0.5rem;
+    color: #1f2937;
+}
+
+.card p{
+    margin: 0;
+    color: #6b7280;
+}
+
+.card ul{
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #6b7280;
+}
+
+.products{
+    border-top: 2px solid #e0e7ff;
+}
+
+.cta{
+    margin-bottom: 2.5rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+    border-radius: 12px;
+}
+
+main > section.cta{
+    padding: 2.5rem 1.5rem;
+}
+
+.cta h2{
+    margin: 0 0 0.5rem;
+    color: #fff;
+}
+
+.cta p{
+    margin: 0 0 1.5rem;
+    color: #e0e7ff;
+}
+
+/* ---------- Iconos de las tarjetas ---------- */
+.icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.8rem;
+    color: #4f46e5;
+    background: #e0e7ff;
+    border-radius: 12px;
+}
+
+.icon svg{
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Testimonios ---------- */
+.testimonials,
+.faq{
+    border-top: 2px solid #e0e7ff;
+}
+
+.testimonial{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.testimonial blockquote{
+    margin: 0 0 1rem;
+    font-style: italic;
+    color: #374151;
+}
+
+.testimonial blockquote p{
+    margin: 0;
+}
+
+.testimonial figcaption strong{
+    display: block;
+    color: #4f46e5;
+}
+
+.testimonial figcaption span{
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq details{
+    margin-bottom: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.faq summary{
+    cursor: pointer;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.faq details[open]{
+    border-color: #4f46e5;
+}
+
+.faq details[open] summary{
+    color: #4f46e5;
+}
+
+.faq details p{
+    margin: 0.8rem 0 0;
+    color: #6b7280;
+}
+
+.faq details a{
+    color: #4f46e5;
+}
+
+/* ---------- Horarios ---------- */
+.hours{
+    border-top: 2px solid #e0e7ff;
+}
+
+.table-wrap{
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.hours table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hours th,
+.hours td{
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+}
+
+.hours th{
+    color: #4f46e5;
+    background: #e0e7ff;
+}
+
+.hours td{
+    color: #374151;
+    border-top: 1px solid #e5e7eb;
+}
+
+.hours td:last-child{
+    font-weight: bold;
+}
+
+.hours a{
+    color: #4f46e5;
+}
+
+@media (max-width: 800px){
+    .cards{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px){
+    header{
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    nav li:first-child a{
+        margin-left: 0;
+    }
+
+    .hero{
+        min-height: 60vh;
+    }
+
+    .stats{
+        grid-template-columns: 1fr;
+    }
+
+    .feature,
+    .contact-grid,
+    .cards{
+        grid-template-columns: 1fr;
+    }
+
+    .feature.reverse img{
+        order: 0;
+    }
+}

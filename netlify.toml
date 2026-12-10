@@ -1,0 +1,35 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# 1. Redirige las peticiones de la API hacia Express
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# 2. Replica el comportamiento de server.js para tus páginas en public/html/
+[[redirects]]
+  from = "/"
+  to = "/html/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/index.html"
+  to = "/html/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contacto.html"
+  to = "/html/contacto.html"
+  status = 200
+
+[[redirects]]
+  from = "/registro.html"
+  to = "/html/registro.html"
+  status = 200
+
+[[redirects]]
+  from = "/servicios.html"
+  to = "/html/servicios.html"
+  status = 200
